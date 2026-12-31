@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    @apply bg-ink-950 font-sans text-white antialiased;
+    background-image: radial-gradient(900px 420px at 80% -10%, rgba(61, 109, 255, 0.10), transparent 70%);
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid #5c85ff; outline-offset: 2px; }
+  ::selection { background: rgba(61, 109, 255, 0.45); }
+  input, select, textarea, button { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent-hover; }
+  .btn-secondary { @apply btn border border-ink-600 bg-transparent text-white hover:border-mist hover:bg-ink-800; }
+  .btn-ghost { @apply btn px-3 text-mist hover:bg-ink-800 hover:text-white; }
+  .input { @apply min-h-[44px] w-full rounded-md border border-ink-600 bg-ink-900 px-3 text-sm text-white placeholder:text-ink-500 transition-colors hover:border-ink-500 focus:border-accent focus:outline-none; }
+  textarea.input { @apply min-h-[96px] py-2.5; }
+  .panel { @apply rounded-lg border border-ink-700 bg-ink-900; }
+  .label { @apply mb-1.5 block text-sm font-medium text-white; }
+  .chip { @apply inline-flex min-h-[40px] items-center justify-center rounded-md border border-ink-600 px-3.5 text-sm tabular-nums transition-colors hover:border-mist; }
+  .chip[aria-checked='true'] { @apply border-accent bg-accent/15 text-white; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
